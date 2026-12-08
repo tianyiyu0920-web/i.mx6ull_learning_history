@@ -1,0 +1,13 @@
+                "${workspaceFolder}/bsp/led",
+                "${workspaceFolder}/bsp/it",
+                "${workspaceFolder}/bsp/gpio",
+                "${workspaceFolder}/bsp/gpt",
+                "${workspaceFolder}/bsp/epit",
+                "${workspaceFolder}/bsp/uart",
+                "${workspaceFolder}/bsp/lcdrgb",
+                "${workspaceFolder}/bsp/i2c",
+                "${workspaceFolder}/bsp/AP3216C",
+                "${workspaceFolder}/projects",
+                "${workspaceFolder}/system/systick",
+                "${workspaceFolder}/system/delay",
+                "${workspaceFolder}/imx6ull"

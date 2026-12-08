@@ -1,0 +1,56 @@
+# Clk
+- Peripheral clock: ipg_clk_root
+
+# Register_Configure
+- PWMx_PWMCR
+	- bit27_26:FWM  FIFO Water Mark.
+		- 00:FIFO empty flag more than or equal to 1 empty slots
+		- 01:FIFO empty flag more than or equal to 2 empty slots
+		- 10:FIFO empty flag more than or equal to 3 empty slots
+		- 11:FIFO empty flag more than or equal to 4 empty slots
+	- bit25_20:cleared
+		- ==🔵STOP,DOZEN,WAITEN,DEBUG_MODE disable byte ordering remains the same 
+		- ==🔵Half word swapping does not take place==
+	- bit19_18:POUTC
+		- ==🔴00: Output pin is set at rollover and cleared at comparison
+		- ==🔴01: Output pin is cleared at rollover and set at comparison==
+		- 10:PWM output is disconnected
+		- 11:PWM output is disconnected
+	- bit17_16:CLKSRC
+		- 00: Clock is off
+		- ==🔴01: ipg_clk
+		- 10: ipg_clk_highfreq
+		- 11: ipg_clk_32k
+	- ==🔴bit15_4:Prescaler
+	- ==🔴bit3:SWR
+		- ==🔴softreset
+	- bit2_1:REPEAT
+		- This bit field determines the number of times each sample from the FIFO is to be used.
+			- 00:Use each sample once
+			- 01:twice
+			- 10:fourt
+			- 11:eight 
+	- ==🔴bit0:EN
+- PWMx_PWMSR
+	- bit6:FWE
+		- This bit shows that an attempt has been made to write FIFO when it is full.
+	- bit5:
+		- Compare Status.
+	- bit4:
+		- Roll-over Status.
+	- bit3:
+		- FIFO Empty Status Bit. WATER_LEVEL
+	- bit2_0:
+		- These read-only bits indicate the data level remaining in the FIFO.
+		- ==🔴When PWM enabled==
+- PWMx_PWMIR
+	- bit2:Compare Interrupt Enable.
+	- bit1:Roll-over Interrupt Enable.
+	- bit0:FIFO Empty Interrupt Enable.
+- PWMx_PWMSAR
+	- ==🔴bit15_0:Sample Value. This is the input to the 4x16 FIFO.
+	- ==🔴The FIFO can be written at any time, but can be read only when the PWM is enabled. The PWM will run at the last set duty-cycle setting if all the values of the FIFO has been utilized, until the FIFO is reloaded or the PWM is disabled.==
+- PWMx_PWMPR
+	- ==🔴bit15_0:Period Value. These bits determine the Period of the count cycle.
+- PWMx_PWMCNR
+	- ==🔴bit15_0:Counter Value. Read only

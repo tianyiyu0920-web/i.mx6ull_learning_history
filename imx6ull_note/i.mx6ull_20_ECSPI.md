@@ -1,0 +1,83 @@
+# Clk
+- ipg_clk_root = 66Mhz
+- ==🔴ECSPI uses a two-stage divider to generate the SPI clock. 
+- ==🔴ECSPIx_CONREG_PRE_DIVIDER 
+- ==🔴ECSPIx_CONREG_POF_DIVIDER ==
+- SPI_CLK = 66/PRE_DIVIDER /POF_DIVIDER 
+# Master Mode
+- Normal Master Mode
+	- By default, the ECSPI does not use the SPI_RDY signal in master mode.
+- Master Mode with SPI_RDY
+	- ECSPIx_CONREG_DRCTL(17_16) = 01/10
+- Master Mode with Wait States
+	- This provides a way for software to slow down the SPI burst to meet the timing requirements of a slower SPI device.
+# Slave Mode
+- ==🔴ECSPIx_CONFIGREG_SS_CTLmust be cleared.
+- burst length should always be specified using the ==🔴BURST_LENGTH==
+# Register_Configure
+- ECSPIx_RXDATA:
+	- read-only register forms the top word of the 64 x 32 receive FIFO.
+	- Only word-sized read operations are allowed.
+- ECSPIx_TXDATA:
+	- write-only data register that forms the bottom word of the 64 x 32 TXFIFO.
+	- Writes to this register are ignored when the ECSPI is disabled.
+- ECSPIx_CONREG:
+	- bit31_20: BURST_LENGTH
+		- In master mode, it controls the number of bits per SPI burst.only the n least-significant (n = BURST LENGTH + 1) will be shifted out. The remaining bits will be ignored.
+		- The Chip Select (SS) will remain asserted until all bits in a SPI burst are shifted out.
+	- bit19_18: CHANNEL_SELECT
+		- ==🔴before send data, must first select the target channel
+	- bit17_16:DRCTL
+		- This field selects the utilization of the SPI_RDY signal in master mode.
+		- ==🔴00:The SPI_RDY signal is a don't care.==
+		- 01:Burst triggered by falling edge SPI_RDY
+		- 10:Burst triggered by low level SPI_RDY
+	- bit15_12:PRE_DIVIDER
+		- SPI Pre Divider. ECSPI uses a two-stage divider to generate the SPI clock. This field defines the pre-divider of the reference clock.
+		- 0000 div1 0001 div2 0010 div3 ...... 1111 div16
+	- bit11_8:POST_DIVIDER
+		- ECSPI uses a two-stage divider to generate the SPI clock. This field defines the post-divider of the reference clock using the equation: 2^n .
+		- 0000 div 2^0 0001 div 2^1 ...... 1111 div 2^15 
+	- bit7_4:CHANNEL_MODE
+		- ==🔵We use soft SS. This bit is to not care.==
+	- bit3:SMC
+		- 0: SPI Exchange Bit (XCH) controls when a SPI burst can start.
+		- 1: Immediately starts a SPI burst when data is written in TXFIFO.
+		- ==🔴0 for multiple data burst 1 for single data burst==
+	- bit2:XCH
+		- ==🔴This bit applies only to channels configured in Master mode==
+		- ==🔴writing a 1 to this bit starts one SPI burst or multiple SPIbursts==
+		- 0:Idle
+		- 1:==🔴Initiates exchange (write) or busy (read).==
+	- ==🔵bit1:HT
+		- ==🔵HT mode is not supported by this product.==
+	- ==🔴bit0:EN==
+		- ==🔴0:Disable the block.==
+		- ==🔴1:enable the block.==
+- ECSPIx_CONFIGREG
+	- ==🔵bit28_24:HT_LEN==
+		- ==🔵HT mode is not supported by this product.==
+	- bit23_20:SCLK_CTL
+		- ==🔴This field controls the inactive state of SCLK for each SPI channel.==
+		- ==🔴CPOL Mode to configure==
+	- bit19_16:DATA_CTL
+		- ==🔴This field controls inactive state of the data line for each SPI channel.==
+	- bit15_12:SS_POL
+		- ==🔵we use soft SS, this bit is to don't care==
+	- bit11_8:SS_CTL
+		- SPI SS Wave Form Select for each channel.
+		- 0: In master mode - only one SPI burst will be transmitted.
+		- 1:In master mode - multiple burst will be transmitted till the TX_Buffer empty.
+	- bit7_4:SCLK_POL
+		- SPI Clock Polarity Control.
+		- 0: Active high polarity (0 = Idle).
+		- 1: Active low polarity (1 = Idle).
+		- ==🔴most condition must be same with SCLK_CTL==
+	- bit3_0:SCLK_PHA
+		- 0: Phase 0 operation.
+		- 1: Phase 1 operation.
+		- ==🔴CPHA Mode==
+- ECSPIx_STATREG
+	- bit3:RR
+		- 0: No valid data in RXFIFO.
+		- 1: More than 1 word in RXFIFO.

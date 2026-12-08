@@ -1,0 +1,11 @@
+		"${workspaceFolder}/bsd/clk",
+                "${workspaceFolder}/bsd/led",
+                "${workspaceFolder}/bsd/it",
+                "${workspaceFolder}/bsd/gpio",
+                "${workspaceFolder}/bsd/gpt",
+                "${workspaceFolder}/bsd/epit",
+                "${workspaceFolder}/bsd/uart",
+                "${workspaceFolder}/projects",
+                "${workspaceFolder}/system/systick",
+                "${workspaceFolder}/system/delay",
+                "${workspaceFolder}/imx6ull"
